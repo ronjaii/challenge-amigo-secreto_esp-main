@@ -1,0 +1,290 @@
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    VARIABLES DE COLORES                     ║
+   ║  Define todos los colores principales de la aplicación     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+:root {
+    --color-primary: #4B69FD;        /* Color celeste principal (fondo superior) */
+    --color-secondary: #FFF9EB;      /* Color crema (fondo de la sección de entrada) */
+    --color-tertiary: #C4C4C4;       /* Color gris claro (botón "Añadir") */
+    --color-button: #fe652b;         /* Color naranja (botón "Sortear amigo") */
+    --color-button-hover: #e55720;   /* Color naranja más oscuro (hover del botón) */
+    --color-text: #444444;           /* Color gris oscuro (texto principal) */
+    --color-white: #FFFFFF;          /* Color blanco (texto sobre fondo celeste) */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    ESTILOS GENERALES                        ║
+   ║  Configuración base que se aplica a toda la página        ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Resetear márgenes y padding de todos los elementos */
+* {
+    margin: 0;                      /* Eliminar márgenes por defecto */
+    padding: 0;                     /* Eliminar padding por defecto */
+    box-sizing: border-box;         /* Incluir border y padding en el ancho total */
+}
+
+/* Estilos del cuerpo de la página */
+body {
+    height: 100vh;                  /* Altura completa de la ventana del navegador */
+    background-color: var(--color-primary);  /* Fondo celeste */
+    display: flex;                  /* Usar flexbox para centrar contenido */
+    justify-content: center;        /* Centrar horizontalmente */
+    align-items: center;            /* Centrar verticalmente */
+}
+
+/* Contenedor principal de toda la aplicación */
+.main-content {
+    display: flex;                  /* Usar flexbox para organizar en columnas */
+    flex-direction: column;         /* Apilar elementos verticalmente */
+    height: 100%;                   /* Ocupar toda la altura disponible */
+    width: 100%;                    /* Ocupar todo el ancho disponible */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    SECCIÓN SUPERIOR (BANNER)                ║
+   ║  Área donde está el título "Amigo Secreto" y la imagen     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+.header-banner {
+    flex: 40%;                      /* Ocupar 40% de la altura total */
+    display: flex;                  /* Usar flexbox para centrar contenido */
+    justify-content: center;        /* Centrar horizontalmente */
+    align-items: center;            /* Centrar verticalmente */
+    padding: 40px 0 0;             /* Espacio superior de 40px */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    SECCIÓN INFERIOR (FORMULARIO)            ║
+   ║  Área donde está el formulario, lista y botones            ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+.input-section {
+    flex: 60%;                      /* Ocupar 60% de la altura total */
+    background-color: var(--color-secondary);  /* Fondo crema */
+    border: 1px solid #000;         /* Borde negro de 1px */
+    border-radius: 64px 64px 0 0;   /* Esquinas redondeadas solo arriba */
+    display: flex;                  /* Usar flexbox para organizar elementos */
+    flex-direction: column;         /* Apilar elementos verticalmente */
+    align-items: center;            /* Centrar elementos horizontalmente */
+    padding: 20px;                  /* Espacio interno de 20px */
+    width: 100%;                    /* Ocupar todo el ancho disponible */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    ESTILOS DE TÍTULOS                       ║
+   ║  Configuración de los textos principales de la aplicación  ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Título principal "Amigo Secreto" (en la parte superior) */
+.main-title {
+    font-size: 48px;                /* Tamaño de fuente grande */
+    font-family: "Merriweather", serif;  /* Fuente serif elegante */
+    font-weight: 900;               /* Peso de fuente muy grueso */
+    font-style: italic;             /* Texto en cursiva */
+    color: var(--color-white);      /* Color blanco para contrastar con fondo celeste */
+}
+
+/* Título de sección "Digite el nombre de sus amigos" */
+.section-title {
+    font-family: "Inter", serif;    /* Fuente sans-serif moderna */
+    font-size: 36px;                /* Tamaño de fuente mediano */
+    font-weight: 700;               /* Peso de fuente grueso */
+    color: var(--color-primary);    /* Color celeste para contrastar con fondo crema */
+    margin: 10px 0;                 /* Márgenes superior e inferior de 10px */
+    text-align: center;             /* Centrar el texto */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    FORMULARIO DE ENTRADA                    ║
+   ║  Estilos para el campo de texto y botón "Añadir"          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Contenedor que agrupa el campo de texto y botón "Añadir" */
+.input-wrapper {
+    display: flex;                  /* Usar flexbox para alinear horizontalmente */
+    justify-content: center;        /* Centrar el contenido */
+    width: 100%;                    /* Ocupar todo el ancho disponible */
+    max-width: 600px;               /* Ancho máximo de 600px */
+    margin-top: 20px;               /* Margen superior de 20px */
+}
+
+/* Campo de texto donde se escriben los nombres */
+.input-name {
+    width: 100%;                    /* Ocupar todo el ancho del contenedor */
+    padding: 10px;                  /* Espacio interno de 10px */
+    border: 2px solid #000;         /* Borde negro de 2px */
+    border-radius: 25px 0 0 25px;   /* Esquinas redondeadas solo del lado izquierdo */
+    font-size: 16px;                /* Tamaño de fuente de 16px */
+}
+
+/* Contenedor de los botones principales (Sortear y Nuevo) */
+.button-container {
+    width: 100%;                    /* Ocupar todo el ancho disponible */
+    max-width: 400px;               /* Ancho máximo de 400px */
+    display: flex;                  /* Usar flexbox para alinear horizontalmente */
+    justify-content: center;        /* Centrar los botones */
+    align-items: center;            /* Centrar verticalmente */
+    gap: 10px;                      /* Espacio de 10px entre botones */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    ESTILOS DE BOTONES                       ║
+   ║  Configuración base para todos los botones de la app       ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Estilos base que se aplican a todos los botones */
+button {
+    padding: 15px 30px;             /* Espacio interno: 15px arriba/abajo, 30px izquierda/derecha */
+    font-family: "Inter", sans-serif;  /* Fuente sans-serif moderna */
+    font-size: 16px;                /* Tamaño de fuente de 16px */
+    border: 2px solid #000;         /* Borde negro de 2px */
+    border-radius: 25px;            /* Esquinas completamente redondeadas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  /* Sombra sutil */
+    cursor: pointer;                /* Cambiar cursor a "mano" al pasar por encima */
+}
+
+/* Botón "Añadir" (gris claro) */
+.button-add {
+    background-color: var(--color-tertiary);  /* Fondo gris claro */
+    color: var(--color-text);       /* Texto gris oscuro */
+    border-radius: 0 25px 25px 0;   /* Esquinas redondeadas solo del lado derecho */
+}
+
+/* Efecto hover del botón "Añadir" */
+.button-add:hover {
+    background-color: #a1a1a1;      /* Fondo gris más oscuro al pasar el mouse */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    ESTILOS DE LISTAS                        ║
+   ║  Configuración para mostrar la lista de nombres y resultados ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Estilos base para todas las listas (ul) */
+ul {
+    list-style-type: none;          /* Eliminar viñetas/puntos de la lista */
+    color: var(--color-text);       /* Color gris oscuro para el texto */
+    font-family: "Inter", sans-serif;  /* Fuente sans-serif moderna */
+    font-size: 18px;                /* Tamaño de fuente de 18px */
+    margin: 20px 0;                 /* Márgenes superior e inferior de 20px */
+}
+
+/* Lista donde se muestra el resultado del sorteo */
+.result-list {
+    margin-top: 15px;               /* Margen superior adicional de 15px */
+    color: #05DF05;                 /* Color verde brillante para destacar el resultado */
+    font-size: 22px;                /* Tamaño de fuente más grande (22px) */
+    font-weight: bold;              /* Texto en negrita */
+    text-align: center;             /* Centrar el texto */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    BOTÓN PRINCIPAL "SORTEAR"                ║
+   ║  Estilos para el botón naranja que hace el sorteo          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Botón "Sortear amigo" (naranja, botón principal) */
+.button-draw {
+    display: flex;                  /* Usar flexbox para alinear ícono y texto */
+    align-items: center;            /* Centrar verticalmente el contenido */
+    width: 100%;                    /* Ocupar todo el ancho disponible */
+    padding: 10px 40px;             /* Espacio interno: 10px arriba/abajo, 40px izquierda/derecha */
+    color: var(--color-white);      /* Texto blanco */
+    background-color: var(--color-button);  /* Fondo naranja */
+    font-size: 16px;                /* Tamaño de fuente de 16px */
+}
+
+/* Ícono del botón "Sortear amigo" */
+.button-draw img {
+    margin-right: 40px;             /* Espacio de 40px a la derecha del ícono */
+}
+
+/* Efecto hover del botón "Sortear amigo" */
+.button-draw:hover {
+    background-color: var(--color-button-hover);  /* Fondo naranja más oscuro al pasar el mouse */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    NUEVA FUNCIONALIDAD 1                    ║
+   ║              BOTÓN "NUEVO" - REINICIAR APLICACIÓN           ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* [NUEVO] - Botón "Nuevo" (celeste, botón secundario) */
+.button-new {
+    background-color: var(--color-primary);  /* Fondo celeste (mismo color del header) */
+    color: var(--color-white);       /* Texto blanco */
+    border: 2px solid #000;         /* Borde negro de 2px */
+    border-radius: 25px;            /* Esquinas completamente redondeadas */
+    padding: 10px 15px;             /* Espacio interno: 10px arriba/abajo, 15px izquierda/derecha */
+    margin-left: 10px;              /* Margen izquierdo de 10px para separarlo del botón principal */
+    font-family: "Inter", sans-serif;  /* Fuente sans-serif moderna */
+    font-size: 14px;                /* Tamaño de fuente más pequeño (14px) */
+    font-weight: normal;            /* Peso de fuente normal (no negrita) */
+    cursor: pointer;                /* Cambiar cursor a "mano" al pasar por encima */
+    transition: all 0.3s ease;      /* Transición suave de 0.3 segundos para todos los cambios */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  /* Sombra sutil */
+    width: auto;                    /* Ancho automático según el contenido */
+    min-width: 80px;                /* Ancho mínimo de 80px */
+}
+
+/* Efecto hover del botón "Nuevo" */
+.button-new:hover {
+    background-color: #3a4fd4;      /* Fondo celeste más oscuro al pasar el mouse */
+    transform: translateY(-1px);    /* Mover el botón 1px hacia arriba */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);  /* Sombra más pronunciada */
+}
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║                    NUEVA FUNCIONALIDAD 2                    ║
+   ║              VALIDACIÓN EN TIEMPO REAL                      ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* [NUEVO] - Contenedor base para mensajes de validación */
+.mensaje-validacion {
+    font-family: "Inter", sans-serif;  /* Fuente sans-serif moderna */
+    font-size: 14px;                /* Tamaño de fuente pequeño */
+    margin-top: 8px;                /* Margen superior de 8px */
+    padding: 5px 10px;              /* Espacio interno: 5px arriba/abajo, 10px izquierda/derecha */
+    border-radius: 15px;            /* Esquinas redondeadas */
+    text-align: center;             /* Centrar el texto */
+    transition: all 0.3s ease;      /* Transición suave de 0.3 segundos */
+    opacity: 0;                     /* Inicialmente invisible */
+    transform: translateY(-10px);   /* Posición inicial: 10px hacia arriba */
+}
+
+/* [NUEVO] - Mensaje de validación exitosa (verde) */
+.mensaje-validacion.valido {
+    background-color: #d4edda;      /* Fondo verde muy claro */
+    color: #155724;                 /* Texto verde oscuro */
+    border: 1px solid #c3e6cb;     /* Borde verde claro */
+    opacity: 1;                     /* Hacer visible */
+    transform: translateY(0);       /* Posición normal (sin desplazamiento) */
+}
+
+/* [NUEVO] - Mensaje de validación con error (rojo) */
+.mensaje-validacion.error {
+    background-color: #f8d7da;      /* Fondo rojo muy claro */
+    color: #721c24;                 /* Texto rojo oscuro */
+    border: 1px solid #f5c6cb;     /* Borde rojo claro */
+    opacity: 1;                     /* Hacer visible */
+    transform: translateY(0);       /* Posición normal (sin desplazamiento) */
+}
+
+/* [NUEVO] - Campo de texto cuando es válido (borde verde) */
+.input-name.valido {
+    border-color: #28a745;          /* Borde verde */
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.25);  /* Sombra verde sutil */
+}
+
+/* [NUEVO] - Campo de texto cuando hay error (borde rojo) */
+.input-name.error {
+    border-color: #dc3545;          /* Borde rojo */
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25);  /* Sombra roja sutil */
+}
+
+/* [NUEVO] - Transiciones suaves para el campo de texto */
+.input-name {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;  /* Transición suave para borde y sombra */
+}
